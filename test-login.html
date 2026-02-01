@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test Login API</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      body {
+        background: #f5f5f5;
+        padding: 20px;
+      }
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .card {
+        border: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .output {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        padding: 15px;
+        border-radius: 5px;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .success {
+        color: #28a745;
+      }
+      .error {
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">🔐 Test Login API</h4>
+        </div>
+        <div class="card-body">
+          <!-- Form -->
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="text" class="form-control" id="email" value="admin@smkn8.sch.id" placeholder="Email" />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" value="admin123" placeholder="Password" />
+            </div>
+
+            <div class="mb-3">
+              <button type="button" class="btn btn-primary w-100" onclick="testLogin()">
+                <span id="btnText">Test Login</span>
+                <span id="spinner" style="display: none"> <span class="spinner-border spinner-border-sm me-2"></span>Loading... </span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Demo Buttons -->
+          <div class="mb-3">
+            <label class="form-label">Quick Test:</label>
+            <div class="btn-group w-100" role="group">
+              <button type="button" class="btn btn-outline-secondary" onclick="fillAdmin()">Admin</button>
+              <button type="button" class="btn btn-outline-secondary" onclick="fillPetugas()">Petugas</button>
+              <button type="button" class="btn btn-outline-secondary" onclick="fillSiswa()">Siswa</button>
+            </div>
+          </div>
+
+          <!-- Output -->
+          <div class="mb-3">
+            <label class="form-label">Response:</label>
+            <div class="output">
+              <pre id="output" style="margin: 0">Tunggu hasil test...</pre>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div id="status" class="alert alert-info" style="display: none"></div>
+
+          <!-- Test Other Endpoints -->
+          <hr />
+          <h6>Test Other Endpoints:</h6>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="testApi('api/jurusan.php?action=list', 'Get Jurusan')">Test Jurusan</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="testApi('api/alat.php?action=list', 'Get Alat')">Test Alat</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="testApi('api/kategori.php?action=list', 'Get Kategori')">Test Kategori</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browser Info -->
+      <div class="card mt-3">
+        <div class="card-header">
+          <h6 class="mb-0">Browser Info</h6>
+        </div>
+        <div class="card-body">
+          <small>
+            <p><strong>URL:</strong> <code id="currentUrl"></code></p>
+            <p><strong>API Base:</strong> <code id="apiBase"></code></p>
+            <p><strong>F12 Console:</strong> Open for detailed logs</p>
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = "api/";
+
+      // Set current URL
+      document.getElementById("currentUrl").textContent = window.location.href;
+      document.getElementById("apiBase").textContent = window.location.origin + "/" + API_BASE;
+
+      // Fill demo data
+      function fillAdmin() {
+        document.getElementById("email").value = "admin@smkn8.sch.id";
+        document.getElementById("password").value = "admin123";
+      }
+
+      function fillPetugas() {
+        document.getElementById("email").value = "petugas@smkn8.sch.id";
+        document.getElementById("password").value = "petugas123";
+      }
+
+      function fillSiswa() {
+        document.getElementById("email").value = "siswa1@smkn8.sch.id";
+        document.getElementById("password").value = "siswa123";
+      }
+
+      // Test Login
+      async function testLogin() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if (!email || !password) {
+          showOutput("Error", "Silakan isi email dan password", true);
+          return;
+        }
+
+        showLoading(true);
+        console.log("Testing login:", email);
+
+        try {
+          const response = await fetch(API_BASE + "auth.php?action=login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email: email,
+              password: password,
+            }),
+          });
+
+          console.log("Response status:", response.status);
+
+          const data = await response.json();
+          console.log("Response data:", data);
+
+          showLoading(false);
+
+          if (data.status === "success") {
+            showOutput("SUCCESS", JSON.stringify(data, null, 2), false);
+            showStatus("Login berhasil! Data user: " + JSON.stringify(data.data), "success");
+          } else {
+            showOutput("ERROR", data.message || "Login failed", true);
+            showStatus(data.message || "Login gagal", "danger");
+          }
+        } catch (error) {
+          showLoading(false);
+          console.error("Error:", error);
+          showOutput("EXCEPTION", error.message, true);
+          showStatus("Error: " + error.message, "danger");
+        }
+      }
+
+      // Test Other API
+      async function testApi(endpoint, title) {
+        console.log("Testing:", endpoint);
+
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+          });
+
+          const data = await response.json();
+          showOutput(title, JSON.stringify(data, null, 2), data.status !== "success");
+        } catch (error) {
+          showOutput("ERROR", error.message, true);
+        }
+      }
+
+      // Show output
+      function showOutput(title, content, isError) {
+        const output = document.getElementById("output");
+        const html = `<strong>${title}:</strong>\n${content}`;
+        output.textContent = html;
+
+        if (isError) {
+          output.parentElement.style.color = "#dc3545";
+        } else {
+          output.parentElement.style.color = "#28a745";
+        }
+      }
+
+      // Show loading
+      function showLoading(show) {
+        document.getElementById("btnText").style.display = show ? "none" : "inline";
+        document.getElementById("spinner").style.display = show ? "inline" : "none";
+        document.querySelector('button[onclick="testLogin()"]').disabled = show;
+      }
+
+      // Show status
+      function showStatus(message, type) {
+        const status = document.getElementById("status");
+        status.textContent = message;
+        status.className = "alert alert-" + type;
+        status.style.display = "block";
+      }
+
+      // On page load
+      window.addEventListener("load", function () {
+        console.log("Test Login page loaded");
+        console.log("API Base URL:", API_BASE);
+        fillAdmin();
+      });
+    </script>
+  </body>
+</html>

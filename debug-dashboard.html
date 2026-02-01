@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKK Alat - Debug Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; padding: 20px; }
+        .card { margin-bottom: 20px; }
+        .test-result { padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .test-ok { background: #d4edda; border-left: 4px solid #28a745; }
+        .test-error { background: #f8d7da; border-left: 4px solid #dc3545; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 3px; max-height: 300px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h1 class="mb-4">🔧 UKK Alat - Debug Dashboard</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>1. Database & Server Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-info btn-block" onclick="testServer()">Check Server Status</button>
+                        <div id="server-status" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>2. Database Import</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">Import the database if not already done</p>
+                        <button class="btn btn-warning btn-block" onclick="importDB()">Import Database Now</button>
+                        <div id="import-status" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>3. API Endpoints Test</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary btn-block mb-2" onclick="testAPI('list')">GET /api/peminjaman.php?action=list</button>
+                        <button class="btn btn-primary btn-block mb-2" onclick="testAPI('pending')">GET /api/peminjaman.php?action=pending</button>
+                        <button class="btn btn-primary btn-block mb-2" onclick="testAPI('users')">GET /api/alat.php?action=list</button>
+                        <div id="api-status" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>4. Petugas Pages Test</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">Test if petugas pages can load data</p>
+                        <button class="btn btn-success btn-block mb-2" onclick="testPage('/ukk-alat/petugas/peminjaman_masuk.html')">Load Peminjaman Masuk</button>
+                        <button class="btn btn-success btn-block mb-2" onclick="testPage('/ukk-alat/petugas/riwayat.html')">Load Riwayat</button>
+                        <div id="page-status" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>5. API Response Log</h5>
+            </div>
+            <div class="card-body">
+                <pre id="api-log" style="max-height: 400px; overflow: auto;">API responses will appear here...</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const log = (msg) => {
+            const logEl = document.getElementById('api-log');
+            logEl.innerHTML += '\n' + new Date().toLocaleTimeString() + ': ' + msg;
+            logEl.scrollTop = logEl.scrollHeight;
+        };
+
+        async function testServer() {
+            const el = document.getElementById('server-status');
+            el.innerHTML = '<div class="test-result test-ok">Checking...</div>';
+            
+            try {
+                const response = await fetch('./api/test.php');
+                const data = await response.json();
+                
+                let html = '';
+                if (data.checks) {
+                    data.checks.forEach(check => {
+                        const status = check.ok ? 'test-ok' : 'test-error';
+                        const icon = check.ok ? '✓' : '✗';
+                        html += `<div class="test-result ${status}"><strong>${icon} ${check.name}</strong>: ${check.value}</div>`;
+                    });
+                }
+                el.innerHTML = html;
+                log('Server check: ' + data.checks?.length + ' checks');
+            } catch (err) {
+                el.innerHTML = '<div class="test-result test-error">Error: ' + err.message + '</div>';
+                log('Server check failed: ' + err.message);
+            }
+        }
+
+        async function importDB() {
+            const el = document.getElementById('import-status');
+            el.innerHTML = '<div class="test-result test-ok">Importing...</div>';
+            
+            try {
+                const response = await fetch('./api/import-db.php');
+                const data = await response.json();
+                
+                let html = `<div class="test-result ${data.status === 'success' ? 'test-ok' : 'test-error'}">`;
+                html += `<strong>${data.status.toUpperCase()}</strong>: ${data.message}<br>`;
+                
+                if (data.steps) {
+                    data.steps.forEach(step => {
+                        const icon = step.ok ? '✓' : '✗';
+                        html += `${icon} ${step.name}<br>`;
+                    });
+                }
+                html += '</div>';
+                
+                el.innerHTML = html;
+                log('Database import: ' + data.status);
+            } catch (err) {
+                el.innerHTML = '<div class="test-result test-error">Error: ' + err.message + '</div>';
+                log('Database import failed: ' + err.message);
+            }
+        }
+
+        async function testAPI(action) {
+            const el = document.getElementById('api-status');
+            el.innerHTML = '<div class="test-result test-ok">Loading ' + action + '...</div>';
+            
+            try {
+                const url = action === 'users' ? './api/alat.php?action=list' : `./api/peminjaman.php?action=${action}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                let rowCount = 0;
+                if (data.data && Array.isArray(data.data)) {
+                    rowCount = data.data.length;
+                }
+                
+                const status = data.status === 'success' ? 'test-ok' : 'test-error';
+                let html = `<div class="test-result ${status}">`;
+                html += `<strong>${data.status.toUpperCase()}</strong>: ${data.message}<br>`;
+                html += `Data rows: ${rowCount}<br>`;
+                html += `<small>${JSON.stringify(data).substring(0, 200)}...</small>`;
+                html += '</div>';
+                
+                el.innerHTML = html;
+                log(`API ${action}: ${data.status} (${rowCount} rows)`);
+            } catch (err) {
+                el.innerHTML = '<div class="test-result test-error">Error: ' + err.message + '</div>';
+                log(`API ${action} failed: ${err.message}`);
+            }
+        }
+
+        function testPage(path) {
+            const el = document.getElementById('page-status');
+            el.innerHTML = '<div class="test-result test-ok">Opening ' + path + '...</div>';
+            window.open(path, '_blank');
+        }
+
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            log('Debug dashboard loaded');
+        });
+    </script>
+</body>
+</html>

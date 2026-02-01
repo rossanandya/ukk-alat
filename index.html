@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Peminjaman Alat - Hub Utama</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <style>
+      * {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .nav-top {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 15px 0;
+        margin-bottom: 30px;
+        border-radius: 10px;
+      }
+      .nav-top a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: 500;
+        transition: opacity 0.3s ease;
+      }
+      .nav-top a:hover {
+        opacity: 0.8;
+      }
+      .container-main {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .hero {
+        background: white;
+        border-radius: 15px;
+        padding: 50px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+      .hero h1 {
+        color: #667eea;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .hero .subtitle {
+        color: #666;
+        font-size: 18px;
+        margin-bottom: 30px;
+      }
+      .status {
+        display: inline-block;
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .grid-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+      .card-main {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+      .card-main:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+      .card-header-main {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+      .card-header-main .icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+      .card-header-main h3 {
+        margin: 0;
+        font-weight: 700;
+      }
+      .card-body-main {
+        padding: 25px;
+      }
+      .card-body-main p {
+        color: #666;
+        line-height: 1.6;
+        margin: 15px 0;
+        font-size: 14px;
+      }
+      .btn-card {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .btn-card:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+      }
+      .section-title {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .section-title h2 {
+        color: #667eea;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .stats-box {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+      }
+      .stat-item {
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+      }
+      .stat-number {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .stat-label {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      .quick-access {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 30px;
+      }
+      .quick-access h3 {
+        color: white;
+        margin-top: 0;
+        margin-bottom: 15px;
+      }
+      .quick-links {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .quick-link-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: white;
+        color: #667eea;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+      .quick-link-btn:hover {
+        color: #667eea;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+      footer {
+        color: white;
+        text-align: center;
+        padding: 30px;
+        margin-top: 40px;
+      }
+      .badge-new {
+        display: inline-block;
+        background: #ff6b6b;
+        color: white;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-left: 8px;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <div class="nav-top">
+      <div class="container-main" style="display: flex; justify-content: center; gap: 30px">
+        <a href="#login">Login</a>
+        <a href="#dokumentasi">Dokumentasi</a>
+        <a href="#akun">Akun</a>
+        <a href="#files">Files</a>
+      </div>
+    </div>
+
+    <div class="container-main">
+      <!-- Hero Section -->
+      <div class="hero">
+        <h1><i class="fas fa-check-circle"></i> Sistem Login Selesai!</h1>
+        <p class="subtitle">Akun Siswa & Petugas Telah Berfungsi Dengan Baik</p>
+        <div class="status"><i class="fas fa-check"></i> READY FOR TESTING</div>
+      </div>
+
+      <!-- Quick Access -->
+      <div class="quick-access">
+        <h3 style="color: white">🚀 Mulai Sekarang</h3>
+        <div class="quick-links">
+          <a href="login.html" class="quick-link-btn"> <i class="fas fa-sign-in-alt"></i> Buka Login </a>
+          <a href="test-akun.html" class="quick-link-btn"> <i class="fas fa-vial"></i> Test Akun </a>
+          <a href="setup-akun.html" class="quick-link-btn"> <i class="fas fa-book"></i> Setup Guide </a>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="stats-box">
+        <h3 style="color: #667eea; margin-top: 0">📊 Total Akun Tersedia</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Admin</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Petugas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">18</div>
+            <div class="stat-label">Siswa</div>
+          </div>
+          <div class="stat-item" style="grid-column: span 1">
+            <div class="stat-number">24</div>
+            <div class="stat-label">Total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div id="login" class="grid-section">
+        <!-- Login Card -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-sign-in-alt"></i></div>
+            <h3>Login</h3>
+          </div>
+          <div class="card-body-main">
+            <p>Akses halaman login untuk masuk ke sistem dengan email dan password.</p>
+            <p><strong>Semua password:</strong> password</p>
+            <a href="login.html" class="btn-card"> <i class="fas fa-arrow-right"></i> Buka Login </a>
+          </div>
+        </div>
+
+        <!-- Test Accounts Card -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-vial"></i></div>
+            <h3>Test Akun</h3>
+          </div>
+          <div class="card-body-main">
+            <p>Test semua 24 akun dengan mudah menggunakan interactive testing page.</p>
+            <p>One-click testing untuk semua role dan user.</p>
+            <a href="test-akun.html" class="btn-card"> <i class="fas fa-arrow-right"></i> Test Sekarang </a>
+          </div>
+        </div>
+
+        <!-- Setup Guide Card -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-book"></i></div>
+            <h3>Setup Guide</h3>
+          </div>
+          <div class="card-body-main">
+            <p>Panduan visual lengkap dengan semua informasi penting tentang sistem.</p>
+            <p>Cek feature checklist dan quick reference.</p>
+            <a href="setup-akun.html" class="btn-card"> <i class="fas fa-arrow-right"></i> Baca Guide </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documentation Section -->
+      <div id="dokumentasi" class="section-title">
+        <h2><i class="fas fa-folder"></i> Dokumentasi</h2>
+      </div>
+
+      <div class="grid-section">
+        <!-- Full Documentation -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-file-alt"></i></div>
+            <h3>Dokumentasi Lengkap</h3>
+          </div>
+          <div class="card-body-main">
+            <p><strong>README_AKUN_LENGKAP.md</strong></p>
+            <p>Dokumentasi lengkap dengan semua detail tentang sistem, fitur, dan implementasi.</p>
+            <a href="README_AKUN_LENGKAP.md" class="btn-card"> <i class="fas fa-arrow-right"></i> Baca </a>
+          </div>
+        </div>
+
+        <!-- Account List -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-list"></i></div>
+            <h3>Daftar Akun</h3>
+          </div>
+          <div class="card-body-main">
+            <p><strong>AKUN_LOGIN.md</strong></p>
+            <p>Daftar lengkap 24 akun dengan detail masing-masing termasuk jurusan dan kelas.</p>
+            <a href="AKUN_LOGIN.md" class="btn-card"> <i class="fas fa-arrow-right"></i> Lihat </a>
+          </div>
+        </div>
+
+        <!-- Setup Instructions -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-cogs"></i></div>
+            <h3>Setup Instructions</h3>
+          </div>
+          <div class="card-body-main">
+            <p><strong>SETUP_AKUN.txt</strong></p>
+            <p>Panduan setup lengkap dengan testing checklist dan troubleshooting.</p>
+            <a href="SETUP_AKUN.txt" class="btn-card"> <i class="fas fa-arrow-right"></i> Baca </a>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-clipboard"></i></div>
+            <h3>Quick Summary</h3>
+          </div>
+          <div class="card-body-main">
+            <p><strong>SISTEM_LOGIN_SUMMARY.txt</strong></p>
+            <p>Ringkasan cepat dengan quick reference dan FAQ.</p>
+            <a href="SISTEM_LOGIN_SUMMARY.txt" class="btn-card"> <i class="fas fa-arrow-right"></i> Baca </a>
+          </div>
+        </div>
+
+        <!-- README -->
+        <div class="card-main">
+          <div class="card-header-main">
+            <div class="icon"><i class="fas fa-info-circle"></i></div>
+            <h3>README Main</h3>
+          </div>
+          <div class="card-body-main">
+            <p><strong>README_AKUN.txt</strong></p>
+            <p>Dokumentasi dengan ringkasan setup dan cara menggunakan sistem.</p>
+            <a href="README_AKUN.txt" class="btn-card"> <i class="fas fa-arrow-right"></i> Baca </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accounts Section -->
+      <div id="akun" class="section-title">
+        <h2><i class="fas fa-users"></i> Demo Akun (Quick Reference)</h2>
+      </div>
+
+      <div class="grid-section">
+        <!-- Admin Demo -->
+        <div class="card-main">
+          <div class="card-header-main" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)">
+            <div class="icon"><i class="fas fa-crown"></i></div>
+            <h3>Admin</h3>
+          </div>
+          <div class="card-body-main">
+            <p style="background: #f5f5f5; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 13px; margin: 10px 0">
+              admin@alat.com<br />
+              password
+            </p>
+            <p style="font-size: 12px; color: #999">Admin Sistem</p>
+            <a href="login.html?email=admin@alat.com" class="btn-card"> <i class="fas fa-sign-in-alt"></i> Login </a>
+          </div>
+        </div>
+
+        <!-- Petugas Demo -->
+        <div class="card-main">
+          <div class="card-header-main" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%)">
+            <div class="icon"><i class="fas fa-tools"></i></div>
+            <h3>Petugas</h3>
+          </div>
+          <div class="card-body-main">
+            <p style="background: #f5f5f5; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 13px; margin: 10px 0">
+              petugas@alat.com<br />
+              password
+            </p>
+            <p style="font-size: 12px; color: #999">Petugas Lab</p>
+            <a href="login.html?email=petugas@alat.com" class="btn-card"> <i class="fas fa-sign-in-alt"></i> Login </a>
+          </div>
+        </div>
+
+        <!-- Siswa Demo -->
+        <div class="card-main">
+          <div class="card-header-main" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)">
+            <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Siswa</h3>
+          </div>
+          <div class="card-body-main">
+            <p style="background: #f5f5f5; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 13px; margin: 10px 0">
+              siswa1@alat.com<br />
+              password
+            </p>
+            <p style="font-size: 12px; color: #999">Adi Pratama - X RPL 1</p>
+            <a href="login.html?email=siswa1@alat.com" class="btn-card"> <i class="fas fa-sign-in-alt"></i> Login </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Files Section -->
+      <div id="files" class="section-title">
+        <h2><i class="fas fa-code"></i> Source Files <span class="badge-new">NEW</span></h2>
+      </div>
+
+      <div class="stats-box">
+        <h4 style="margin-top: 0; color: #667eea">Sistem</h4>
+        <ul style="list-style: none; padding: 0">
+          <li style="padding: 8px 0"><strong>js/login-helper.js</strong> - User database & authentication functions</li>
+          <li style="padding: 8px 0"><strong>login.html</strong> - Updated untuk role-based redirects</li>
+        </ul>
+
+        <h4 style="color: #667eea">Dashboards</h4>
+        <ul style="list-style: none; padding: 0">
+          <li style="padding: 8px 0"><strong>admin.html</strong> - Dashboard untuk Admin</li>
+          <li style="padding: 8px 0"><strong>petugas.html</strong> - Dashboard untuk Petugas</li>
+          <li style="padding: 8px 0"><strong>user.html</strong> - Dashboard untuk Siswa</li>
+          <li style="padding: 8px 0"><strong>siswa.html</strong> - Alias untuk user.html</li>
+        </ul>
+
+        <h4 style="color: #667eea">Testing & Setup</h4>
+        <ul style="list-style: none; padding: 0">
+          <li style="padding: 8px 0"><strong>test-akun.html</strong> - Interactive testing page untuk 24 akun</li>
+          <li style="padding: 8px 0"><strong>setup-akun.html</strong> - Visual setup guide</li>
+          <li style="padding: 8px 0"><strong>index.html</strong> - File ini (hub utama)</li>
+        </ul>
+      </div>
+
+      <!-- Footer -->
+      <footer>
+        <h3>✨ Selamat Menggunakan Sistem!</h3>
+        <p>Semua akun telah dikonfigurasi dan siap untuk testing.</p>
+        <p style="font-size: 13px; opacity: 0.8">Status: ✅ PRODUCTION READY | Version: 1.0 | Created: 2024</p>
+      </footer>
+    </div>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

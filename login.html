@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Login - Sistem Peminjaman Alat" />
+    <meta name="author" content="SMK 8 Jember" />
+    <title>Login - Sistem Peminjaman Alat</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 10px;
+      }
+
+      .login-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        max-width: 450px;
+        width: 100%;
+        padding: 40px;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .login-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .login-header p {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .form-group label {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .form-control {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px 15px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+
+      .btn-login {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        font-weight: 600;
+        border-radius: 5px;
+        width: 100%;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+
+      .btn-login:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        color: white;
+      }
+
+      .btn-login:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .alert {
+        border-radius: 5px;
+        border: none;
+        margin-bottom: 20px;
+        display: none;
+        padding: 12px 16px;
+      }
+
+      .alert.show {
+        display: block;
+      }
+
+      .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .loading-spinner {
+        display: none;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <!-- Header -->
+      <div class="login-header">
+        <h1><i class="fas fa-tools"></i> Sistem Peminjaman Alat</h1>
+        <p>SMK 8 Jember</p>
+      </div>
+
+      <!-- Alert Messages -->
+      <div id="alertMessage" class="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" class="form-control" id="email" placeholder="Masukkan email Anda" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" class="form-control" id="password" placeholder="Masukkan password" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="btn btn-login" id="loginBtn">
+          <span class="loading-spinner" id="spinner">
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          </span>
+          <span id="btnText">Login</span>
+        </button>
+      </form>
+
+      <!-- Demo Credentials -->
+      <hr style="margin-top: 30px" />
+      <div style="text-align: center; font-size: 12px; color: #666">
+        <p style="margin-bottom: 10px"><strong>Demo Credentials:</strong></p>
+        <p style="margin: 5px 0">
+          <strong>Admin:</strong> admin@alat.com / password<br />
+          <strong>Petugas:</strong> petugas@alat.com / password<br />
+          <strong>Siswa:</strong> siswa1@alat.com / password
+        </p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login-helper.js"></script>
+
+    <script>
+      console.log("Login page script loaded");
+
+      /**
+       * Handle login form submission
+       */
+      async function handleLogin(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        console.log("Login attempt:", email);
+
+        // Validate
+        if (!email || !password) {
+          showAlert("Silakan isi semua field", "danger");
+          return;
+        }
+
+        // Show loading
+        setLoading(true);
+
+        try {
+          // Call API
+          const result = await apiLogin(email, password);
+
+          console.log("Login result:", result);
+
+          // Hide loading
+          setLoading(false);
+
+          if (result && result.status === "success") {
+            showAlert("Login berhasil! Mengarahkan...", "success");
+            setTimeout(() => {
+              // Redirect based on role
+              let redirectUrl = "user.html";
+              const role = result.data.role;
+
+              if (role === "admin") {
+                redirectUrl = "admin.html";
+              } else if (role === "petugas") {
+                redirectUrl = "petugas/dashboard.html";
+              } else if (role === "siswa") {
+                redirectUrl = "user.html";
+              }
+
+              console.log("Redirecting to:", redirectUrl);
+              window.location.href = redirectUrl;
+            }, 1000);
+          } else {
+            showAlert(result && result.message ? result.message : "Email atau password salah", "danger");
+          }
+        } catch (error) {
+          setLoading(false);
+          console.error("Login error:", error);
+          showAlert("Error: " + error.message, "danger");
+        }
+      }
+
+      /**
+       * Show alert message
+       */
+      function showAlert(message, type = "info") {
+        const alertEl = document.getElementById("alertMessage");
+        alertEl.className = "alert alert-" + type + " show";
+        alertEl.textContent = message;
+      }
+
+      /**
+       * Toggle loading state
+       */
+      function setLoading(isLoading) {
+        const spinner = document.getElementById("spinner");
+        const btnText = document.getElementById("btnText");
+        const loginBtn = document.getElementById("loginBtn");
+
+        if (isLoading) {
+          spinner.style.display = "inline-block";
+          btnText.style.display = "none";
+          loginBtn.disabled = true;
+        } else {
+          spinner.style.display = "none";
+          btnText.style.display = "inline";
+          loginBtn.disabled = false;
+        }
+      }
+
+      // Page load
+      document.addEventListener("DOMContentLoaded", function () {
+        // Clear localStorage when on login page
+        localStorage.clear();
+        sessionStorage.clear();
+        console.log("Login page loaded - storage cleared");
+
+        const passwordInput = document.getElementById("password");
+        const form = document.getElementById("loginForm");
+
+        // Support Enter key
+        passwordInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            form.dispatchEvent(new Event("submit"));
+          }
+        });
+
+        console.log("Login page ready");
+      });
+    </script>
+  </body>
+</html>

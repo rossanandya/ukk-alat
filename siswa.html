@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Siswa - Sistem Peminjaman Alat</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+        }
+        .sidebar .nav-link:hover {
+            color: white;
+        }
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+        .card {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px 10px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper" id="wrapper">
+        <nav class="navbar navbar-expand navbar-dark bg-dark topbar mb-4 static-top shadow">
+            <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                <i class="fa fa-bars"></i>
+            </button>
+            <span class="mr-2 d-none d-lg-inline text-gray-600 small">Sistem Peminjaman Alat</span>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item dropdown no-arrow">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                        <span class="mr-2 d-none d-lg-inline text-gray-600 small" id="userName">Loading...</span>
+                        <img class="img-profile rounded-circle" src="img/default-avatar.png" alt="Avatar" style="width: 32px; height: 32px; background: #667eea; display: flex; align-items: center; justify-content: center; color: white; border-radius: 50%;">
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right shadow" id="userDropdown">
+                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#profileModal">
+                            <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Profil Saya
+                        </a>
+                        <hr class="dropdown-divider m-0">
+                        <a class="dropdown-item" href="#" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Logout
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <!-- Main Content -->
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Dashboard Siswa</h1>
+                    </div>
+
+                    <!-- Welcome Card -->
+                    <div class="row mb-4">
+                        <div class="col-lg-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Selamat Datang!</h5>
+                                    <p class="card-text">Nama: <strong id="profileName">Loading...</strong></p>
+                                    <p class="card-text">Jurusan: <strong id="profileJurusan">Loading...</strong></p>
+                                    <p class="card-text">Kelas: <strong id="profileKelas">Loading...</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-left-primary">
+                                <div class="card-body">
+                                    <i class="fas fa-tools fa-2x text-primary mb-2"></i>
+                                    <h5 class="card-title">Pinjam Alat</h5>
+                                    <p class="card-text small">Ajukan peminjaman alat</p>
+                                    <a href="#" class="btn btn-sm btn-primary">Pinjam Sekarang</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-left-success">
+                                <div class="card-body">
+                                    <i class="fas fa-list fa-2x text-success mb-2"></i>
+                                    <h5 class="card-title">Riwayat Peminjaman</h5>
+                                    <p class="card-text small">Lihat riwayat peminjaman</p>
+                                    <a href="#" class="btn btn-sm btn-success">Lihat Riwayat</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-left-warning">
+                                <div class="card-body">
+                                    <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                                    <h5 class="card-title">Denda</h5>
+                                    <p class="card-text small">Status denda Anda</p>
+                                    <a href="#" class="btn btn-sm btn-warning">Lihat Denda</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card border-left-info">
+                                <div class="card-body">
+                                    <i class="fas fa-book fa-2x text-info mb-2"></i>
+                                    <h5 class="card-title">Katalog Alat</h5>
+                                    <p class="card-text small">Lihat katalog alat</p>
+                                    <a href="#" class="btn btn-sm btn-info">Lihat Katalog</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; 2024 Sistem Peminjaman Alat SMK 8 Jember</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Profil Saya</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Nama:</dt>
+                        <dd class="col-sm-9" id="modalName">Loading...</dd>
+                        <dt class="col-sm-3">Email:</dt>
+                        <dd class="col-sm-9" id="modalEmail">Loading...</dd>
+                        <dt class="col-sm-3">Jurusan:</dt>
+                        <dd class="col-sm-9" id="modalJurusan">Loading...</dd>
+                        <dt class="col-sm-3">Kelas:</dt>
+                        <dd class="col-sm-9" id="modalKelas">Loading...</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login-helper.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadUserProfile();
+        });
+
+        function checkAuth() {
+            if (!isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const role = getUserRole();
+            if (role !== 'siswa') {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function loadUserProfile() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileJurusan').textContent = user.jurusan || '-';
+            document.getElementById('profileKelas').textContent = user.kelas || '-';
+
+            document.getElementById('modalName').textContent = user.name;
+            document.getElementById('modalEmail').textContent = user.email;
+            document.getElementById('modalJurusan').textContent = user.jurusan || '-';
+            document.getElementById('modalKelas').textContent = user.kelas || '-';
+        }
+
+        async function handleLogout() {
+            await apiLogout();
+            window.location.href = 'login.html';
+        }
+
+        // Sidebar toggle
+        $('#sidebarToggleTop').on('click', function() {
+            $('body').toggleClass('sidebar-toggled');
+        });
+    </script>
+</body>
+</html>

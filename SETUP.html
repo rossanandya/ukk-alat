@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Setup - Sistem Peminjaman Alat</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .setup-box {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+      }
+      .setup-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .setup-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin: 0;
+      }
+      .step {
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+      .step.completed {
+        background: #e8f5e9;
+        border-left: 4px solid #28a745;
+      }
+      .step.error {
+        background: #ffebee;
+        border-left: 4px solid #dc3545;
+      }
+      .step h5 {
+        margin-bottom: 10px;
+        color: #333;
+      }
+      .step p {
+        margin: 0;
+        font-size: 14px;
+        color: #666;
+      }
+      .btn-setup {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.3s;
+      }
+      .btn-setup:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+      }
+      .btn-setup:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+      .loading {
+        display: none;
+      }
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        margin-right: 10px;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-left: 10px;
+      }
+      .badge.pending {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .badge.ok {
+        background: #d4edda;
+        color: #155724;
+      }
+      .badge.error {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .next-steps {
+        background: #e3f2fd;
+        border: 1px solid #90caf9;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 20px;
+        display: none;
+      }
+      .next-steps.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="setup-box">
+      <div class="setup-header">
+        <h1>⚙️ Setup System</h1>
+        <p style="margin: 10px 0 0 0; color: #666">Sistem Peminjaman Alat</p>
+      </div>
+
+      <div id="stepsContainer"></div>
+
+      <button class="btn-setup" id="startBtn" onclick="startSetup()">
+        <span class="btn-text">Start Setup</span>
+        <span class="loading" id="btnLoading"> <span class="spinner"></span> Processing... </span>
+      </button>
+
+      <div class="next-steps" id="nextSteps">
+        <h5>✓ Setup Complete!</h5>
+        <p>Silakan gunakan kredensial berikut untuk login:</p>
+        <ul>
+          <li><strong>Admin:</strong> admin@alat.com / password</li>
+          <li><strong>Petugas:</strong> petugas@alat.com / password</li>
+          <li><strong>Siswa:</strong> siswa1@alat.com / password</li>
+        </ul>
+        <a href="LOGIN_FINAL.html" class="btn btn-primary" style="width: 100%; margin-top: 15px">Go to Login</a>
+      </div>
+    </div>
+
+    <script>
+      const steps = [
+        {
+          name: "Check MySQL Connection",
+          action: "checkConnection",
+          description: "Verifying MySQL database server connection...",
+        },
+        {
+          name: "Create Database",
+          action: "createDatabase",
+          description: "Creating peminjaman_alat database if not exists...",
+        },
+        {
+          name: "Import Data",
+          action: "importData",
+          description: "Importing tables and sample data...",
+        },
+        {
+          name: "Verify Installation",
+          action: "verify",
+          description: "Checking if everything is installed correctly...",
+        },
+      ];
+
+      let currentStep = 0;
+      let allStepsComplete = false;
+
+      function createStepElement(step, status = "pending") {
+        const div = document.createElement("div");
+        div.className = "step " + status;
+        div.id = "step-" + steps.indexOf(step);
+
+        let badge = "";
+        if (status === "completed") {
+          badge = '<span class="badge ok">✓ OK</span>';
+        } else if (status === "error") {
+          badge = '<span class="badge error">✗ ERROR</span>';
+        } else {
+          badge = '<span class="badge pending">⏳ PENDING</span>';
+        }
+
+        div.innerHTML = `
+                <h5>${step.name}${badge}</h5>
+                <p>${step.description}</p>
+                <small id="detail-${steps.indexOf(step)}"></small>
+            `;
+
+        return div;
+      }
+
+      function initSteps() {
+        const container = document.getElementById("stepsContainer");
+        container.innerHTML = "";
+
+        steps.forEach((step) => {
+          container.appendChild(createStepElement(step, "pending"));
+        });
+      }
+
+      async function runStep(step) {
+        const stepIndex = steps.indexOf(step);
+        const stepElement = document.getElementById("step-" + stepIndex);
+        const detailElement = document.getElementById("detail-" + stepIndex);
+
+        stepElement.classList.add("pending");
+        stepElement.classList.remove("completed", "error");
+
+        try {
+          let result;
+
+          if (step.action === "checkConnection") {
+            result = await fetch("api/test.php").then((r) => r.json());
+            const allOk = result.all_ok;
+            if (!allOk) throw new Error("Database connection failed");
+            detailElement.textContent = "Connected to MySQL server";
+          } else if (step.action === "createDatabase") {
+            result = await fetch("api/import-db.php").then((r) => r.json());
+            if (result.status === "error") throw new Error(result.message);
+            detailElement.textContent = "Database peminjaman_alat created/exists";
+          } else if (step.action === "importData") {
+            result = await fetch("api/import-db.php").then((r) => r.json());
+            if (result.status === "error") throw new Error(result.message);
+            detailElement.textContent = "Tables and data imported successfully";
+          } else if (step.action === "verify") {
+            result = await fetch("api/test.php").then((r) => r.json());
+            if (result.status !== "success") throw new Error("Verification failed");
+            detailElement.textContent = result.checks.find((c) => c.name === "Sample Users")?.value?.length + " users found";
+          }
+
+          stepElement.classList.remove("pending");
+          stepElement.classList.add("completed");
+          return true;
+        } catch (error) {
+          stepElement.classList.remove("pending");
+          stepElement.classList.add("error");
+          detailElement.textContent = "❌ " + error.message;
+          console.error("Step error:", error);
+          return false;
+        }
+      }
+
+      async function startSetup() {
+        initSteps();
+        document.getElementById("startBtn").disabled = true;
+
+        let allSuccess = true;
+
+        for (let step of steps) {
+          const success = await runStep(step);
+          if (!success) {
+            allSuccess = false;
+            break;
+          }
+          await new Promise((resolve) => setTimeout(resolve, 500));
+        }
+
+        document.getElementById("startBtn").disabled = false;
+
+        if (allSuccess) {
+          document.getElementById("nextSteps").classList.add("show");
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", initSteps);
+    </script>
+  </body>
+</html>

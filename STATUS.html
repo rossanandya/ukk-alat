@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Database Status</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+      }
+      .status-good {
+        color: green;
+        font-weight: bold;
+      }
+      .status-bad {
+        color: red;
+        font-weight: bold;
+      }
+      .status-pending {
+        color: orange;
+        font-weight: bold;
+      }
+      .section {
+        margin: 20px 0;
+        padding: 15px;
+        border-left: 4px solid #ddd;
+        background: #f9f9f9;
+      }
+      .section.good {
+        border-left-color: green;
+        background: #f0fdf4;
+      }
+      .section.bad {
+        border-left-color: red;
+        background: #fef2f2;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      th {
+        background: #f0f0f0;
+        font-weight: bold;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin: 10px 5px 10px 0;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        background: #667eea;
+        transition: all 0.3s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .btn.secondary {
+        background: #6c757d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📊 Database & System Status</h1>
+
+      <div id="status-container">
+        <div class="section status-pending">
+          <p>Checking system status...</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; text-align: center">
+        <button class="btn" onclick="location.reload()">Refresh Status</button>
+        <button class="btn secondary" onclick="location.href = 'SETUP.html'">Run Setup</button>
+        <button class="btn secondary" onclick="location.href = 'LOGIN_FINAL.html'">Go to Login</button>
+      </div>
+    </div>
+
+    <script>
+      async function checkStatus() {
+        const container = document.getElementById("status-container");
+        let html = "";
+
+        try {
+          // Check API Test
+          const testResponse = await fetch("api/test.php");
+          const testData = await testResponse.json();
+
+          if (testData.status === "success") {
+            html += '<div class="section good"><h3>✓ Database Connection: OK</h3>';
+            html += "<table>";
+
+            testData.checks.forEach((check) => {
+              const icon = check.ok ? "✓" : "✗";
+              const style = check.ok ? "color: green;" : "color: red;";
+              html += `<tr><td style="${style}">${icon} ${check.name}</td><td>${check.value}</td></tr>`;
+            });
+
+            html += "</table></div>";
+
+            // Check if users exist
+            const usersCheck = testData.checks.find((c) => c.name === "Sample Users");
+            if (usersCheck && usersCheck.value && usersCheck.value.length > 0) {
+              html += '<div class="section good"><h3>✓ Sample Users Found</h3><table>';
+              usersCheck.value.forEach((user) => {
+                html += `<tr><td>${user.nama}</td><td>${user.email}</td><td>${user.role}</td></tr>`;
+              });
+              html += "</table></div>";
+            } else {
+              html += '<div class="section bad"><h3>✗ No Users Found</h3><p>You need to run SETUP.html first</p></div>';
+            }
+          } else {
+            html += '<div class="section bad"><h3>✗ Database Error</h3><p>' + testData.message + "</p></div>";
+          }
+        } catch (error) {
+          html += `<div class="section bad"><h3>✗ Error</h3><p>${error.message}</p><p>Make sure XAMPP is running and MySQL is started</p></div>`;
+        }
+
+        container.innerHTML = html;
+      }
+
+      // Check on page load
+      window.addEventListener("DOMContentLoaded", checkStatus);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - Sistem Peminjaman Alat</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .login-box {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        max-width: 400px;
+        width: 100%;
+      }
+      .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .login-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin: 0;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        display: block;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: all 0.3s;
+      }
+      input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+      }
+      .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 20px;
+      }
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+      }
+      .alert {
+        margin-bottom: 20px;
+        padding: 12px;
+        border-radius: 5px;
+        display: none;
+      }
+      .alert.show {
+        display: block;
+      }
+      .alert-error {
+        background: #fee;
+        color: #c33;
+        border: 1px solid #fcc;
+      }
+      .alert-success {
+        background: #efe;
+        color: #3c3;
+        border: 1px solid #cfc;
+      }
+      .alert-info {
+        background: #eef;
+        color: #33c;
+        border: 1px solid #ccf;
+      }
+      .loading {
+        display: none;
+        text-align: center;
+      }
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        margin-right: 10px;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .credentials-info {
+        background: #f5f5f5;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 20px;
+        font-size: 12px;
+        color: #666;
+      }
+      .credentials-info h5 {
+        margin-top: 0;
+        font-weight: 600;
+        color: #333;
+      }
+      .credentials-info p {
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-box">
+      <div class="login-header">
+        <h1>Sistem Peminjaman Alat</h1>
+        <p style="margin: 10px 0 0 0; color: #666">SMK 8 Jember</p>
+      </div>
+
+      <div id="alertBox" class="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="admin@alat.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" placeholder="password" required />
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span class="btn-text">Login</span>
+          <span class="loading" id="btnLoading"> <span class="spinner"></span> Proses... </span>
+        </button>
+      </form>
+
+      <div class="credentials-info">
+        <h5>Test Credentials:</h5>
+        <p><strong>Admin:</strong> admin@alat.com / password</p>
+        <p><strong>Petugas:</strong> petugas@alat.com / password</p>
+        <p><strong>Siswa:</strong> siswa1@alat.com / password</p>
+      </div>
+    </div>
+
+    <script>
+      // ============================================
+      // CONFIG
+      // ============================================
+      const API_URL = "api/auth.php";
+
+      // ============================================
+      // HELPER FUNCTIONS
+      // ============================================
+
+      function showAlert(type, message) {
+        const box = document.getElementById("alertBox");
+        box.textContent = message;
+        box.className = "alert show alert-" + type;
+
+        if (type === "success") {
+          setTimeout(() => box.classList.remove("show"), 3000);
+        }
+      }
+
+      function setLoading(isLoading) {
+        const btn = document.getElementById("loginBtn");
+        const text = btn.querySelector(".btn-text");
+        const loading = document.getElementById("btnLoading");
+
+        if (isLoading) {
+          text.style.display = "none";
+          loading.style.display = "inline";
+          btn.disabled = true;
+        } else {
+          text.style.display = "inline";
+          loading.style.display = "none";
+          btn.disabled = false;
+        }
+      }
+
+      // ============================================
+      // LOGIN FUNCTION
+      // ============================================
+
+      async function handleLogin(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        // Validasi
+        if (!email || !password) {
+          showAlert("error", "Email dan password harus diisi!");
+          return;
+        }
+
+        setLoading(true);
+        console.log("Sending login request:", { email, password });
+
+        try {
+          // METODE 1: Gunakan FormData (lebih kompatibel)
+          const formData = new FormData();
+          formData.append("action", "login");
+          formData.append("email", email);
+          formData.append("password", password);
+
+          const response = await fetch(API_URL, {
+            method: "POST",
+            body: formData,
+            credentials: "include",
+          });
+
+          console.log("Response status:", response.status);
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          console.log("API Response:", result);
+
+          if (result.status === "success") {
+            showAlert("success", "Login berhasil! Redirect...");
+
+            // Simpan user data ke localStorage
+            if (result.data) {
+              localStorage.setItem("user", JSON.stringify(result.data));
+            }
+
+            // Redirect
+            setTimeout(() => {
+              const redirect = result.data?.redirect || "index.html";
+              console.log("Redirecting to:", redirect);
+              window.location.href = redirect;
+            }, 1500);
+          } else {
+            showAlert("error", result.message || "Login gagal");
+          }
+        } catch (error) {
+          console.error("Login error:", error);
+          showAlert("error", "Gagal terhubung ke server. Error: " + error.message);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      // ============================================
+      // INITIALIZE
+      // ============================================
+
+      document.getElementById("loginForm").addEventListener("submit", handleLogin);
+
+      // Auto-fill test credentials jika ada di URL
+      window.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("test") === "1") {
+          document.getElementById("email").value = "admin@alat.com";
+          document.getElementById("password").value = "password";
+          showAlert("info", "Test mode - gunakan credentials di atas");
+        }
+      });
+
+      // ============================================
+      // DEBUGGING
+      // ============================================
+
+      console.log("Login page loaded");
+      console.log("API URL:", API_URL);
+      console.log("Test credentials are available in the form");
+    </script>
+  </body>
+</html>

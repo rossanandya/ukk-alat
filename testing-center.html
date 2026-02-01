@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKK Alat - Testing Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .main-container { max-width: 1000px; margin: 0 auto; }
+        .header { color: white; text-align: center; margin-bottom: 40px; }
+        .header h1 { font-size: 2.5em; font-weight: bold; }
+        .status-box { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .card { border: none; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 20px; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; font-weight: bold; }
+        .btn-lg-custom { padding: 15px 30px; font-size: 1.1em; border-radius: 5px; width: 100%; margin-bottom: 10px; }
+        .status-ready { background: #d4edda; border-left: 5px solid #28a745; }
+        .status-warning { background: #fff3cd; border-left: 5px solid #ffc107; }
+        .icon { font-size: 1.5em; margin-right: 10px; }
+        .step-number { display: inline-block; background: #667eea; color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-weight: bold; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1>🔧 UKK Alat - Testing Center</h1>
+            <p>Tools untuk diagnosis dan perbaikan issue data loading</p>
+        </div>
+
+        <div class="status-box status-ready">
+            <h3>✅ Status: Siap Testing</h3>
+            <p>API telah dimodifikasi untuk remove session requirement. Database siap untuk import.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="step-number">1</span> MULAI DARI SINI (3 menit)
+                    </div>
+                    <div class="card-body">
+                        <h5>Quick Test - Diagnosis Cepat</h5>
+                        <p>4 test sederhana untuk diagnosis masalah:</p>
+                        <ul>
+                            <li>✓ Test API pending</li>
+                            <li>✓ Test API list</li>
+                            <li>✓ Test database connection</li>
+                            <li>✓ Test database import</li>
+                        </ul>
+                        <p class="text-muted small">Hasil: Green = OK, Red = Masalah</p>
+                        <a href="quick-test.html" class="btn btn-primary btn-lg-custom">
+                            <span class="icon">⚡</span> Buka Quick Test
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="step-number">3</span> API Response Viewer
+                    </div>
+                    <div class="card-body">
+                        <h5>Test Petugas Data Loading</h5>
+                        <p>Lihat response raw dari API dengan detail lengkap:</p>
+                        <ul>
+                            <li>✓ Raw API response (text)</li>
+                            <li>✓ Parsed JSON data</li>
+                            <li>✓ Data display dalam tabel</li>
+                            <li>✓ Error handling</li>
+                        </ul>
+                        <a href="test-petugas-load.html" class="btn btn-info btn-lg-custom">
+                            <span class="icon">📊</span> Buka API Viewer
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="step-number">2</span> JIKA QUICK TEST GAGAL
+                    </div>
+                    <div class="card-body">
+                        <h5>Debug Dashboard - Diagnostic Lengkap</h5>
+                        <p>Tools lengkap untuk diagnosis detail:</p>
+                        <ul>
+                            <li>✓ Server status check</li>
+                            <li>✓ Database connection test</li>
+                            <li>✓ Database import function</li>
+                            <li>✓ API endpoint tester</li>
+                            <li>✓ Real-time log viewer</li>
+                        </ul>
+                        <a href="debug-dashboard.html" class="btn btn-warning btn-lg-custom">
+                            <span class="icon">🔍</span> Buka Debug Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="step-number">4</span> Dokumentasi
+                    </div>
+                    <div class="card-body">
+                        <h5>Troubleshooting & Guides</h5>
+                        <p>Panduan lengkap dan troubleshooting:</p>
+                        <div class="btn-group-vertical" style="width: 100%;">
+                            <a href="TROUBLESHOOT.html" class="btn btn-secondary btn-lg-custom" style="margin-bottom: 5px;">
+                                <span class="icon">📖</span> Troubleshooting Guide
+                            </a>
+                            <a href="START_HERE_TESTING.md" class="btn btn-secondary btn-lg-custom" style="margin-bottom: 5px;">
+                                <span class="icon">🚀</span> Quick Start
+                            </a>
+                            <a href="RECENT_CHANGES.md" class="btn btn-secondary btn-lg-custom">
+                                <span class="icon">📝</span> Recent Changes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>🎯 Recommended Flow</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Jika belum tahu apa masalahnya:</h6>
+                        <ol>
+                            <li class="mb-2">
+                                <strong><a href="quick-test.html">Buka Quick Test</a></strong>
+                                <br><small>Jalankan semua test untuk diagnosis cepat</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Jika semua test HIJAU ✓:</strong>
+                                <br><small>Buka <a href="/ukk-alat/petugas/peminjaman_masuk.html">petugas/peminjaman_masuk.html</a> - harusnya sudah ada data</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Jika ada test yang MERAH ✗:</strong>
+                                <br><small>Lanjut ke step berikutnya</small>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Jika Quick Test gagal:</h6>
+                        <ol>
+                            <li class="mb-2">
+                                <strong><a href="debug-dashboard.html">Buka Debug Dashboard</a></strong>
+                                <br><small>Cek "Check Server Status" terlebih dahulu</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Import Database:</strong>
+                                <br><small>Klik "Import Database Now" - tunggu sampai selesai</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Test API Endpoints:</strong>
+                                <br><small>Cek apakah API sudah return JSON (bukan HTML error)</small>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>📋 Daftar File Testing</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>File</th>
+                            <th>Tujuan</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="quick-test.html"><strong>quick-test.html</strong></a></td>
+                            <td>4 test cepat untuk diagnosis</td>
+                            <td>3 menit</td>
+                        </tr>
+                        <tr>
+                            <td><a href="debug-dashboard.html"><strong>debug-dashboard.html</strong></a></td>
+                            <td>Full diagnostic dengan detail</td>
+                            <td>10 menit</td>
+                        </tr>
+                        <tr>
+                            <td><a href="test-petugas-load.html"><strong>test-petugas-load.html</strong></a></td>
+                            <td>Lihat raw API response</td>
+                            <td>2 menit</td>
+                        </tr>
+                        <tr>
+                            <td><a href="TROUBLESHOOT.html"><strong>TROUBLESHOOT.html</strong></a></td>
+                            <td>Panduan troubleshooting lengkap</td>
+                            <td>15 menit</td>
+                        </tr>
+                        <tr>
+                            <td><a href="START_HERE_TESTING.md"><strong>START_HERE_TESTING.md</strong></a></td>
+                            <td>Quick start guide</td>
+                            <td>5 menit</td>
+                        </tr>
+                        <tr>
+                            <td><a href="RECENT_CHANGES.md"><strong>RECENT_CHANGES.md</strong></a></td>
+                            <td>Detail perubahan yang dibuat</td>
+                            <td>10 menit</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="status-box status-warning">
+            <h4>⚠️ Penting!</h4>
+            <p><strong>Perubahan ini untuk TESTING SAJA.</strong></p>
+            <p>Untuk production, perlu implementasi proper session authentication. Lihat RECENT_CHANGES.md untuk detail.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>✅ Checklist Implementasi</h5>
+            </div>
+            <div class="card-body">
+                <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="check1" onclick="saveProgress()">
+                    <label class="custom-control-label" for="check1">XAMPP running (Apache + MySQL)</label>
+                </div>
+                <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="check2" onclick="saveProgress()">
+                    <label class="custom-control-label" for="check2">Quick Test - semua 4 tes HIJAU ✓</label>
+                </div>
+                <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="check3" onclick="saveProgress()">
+                    <label class="custom-control-label" for="check3">Database imported dengan data</label>
+                </div>
+                <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="check4" onclick="saveProgress()">
+                    <label class="custom-control-label" for="check4">petugas/peminjaman_masuk.html menampilkan data</label>
+                </div>
+                <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="check5" onclick="saveProgress()">
+                    <label class="custom-control-label" for="check5">petugas/riwayat.html menampilkan data</label>
+                </div>
+                <div class="custom-control custom-checkbox mb-2">
+                    <input type="checkbox" class="custom-control-input" id="check6" onclick="saveProgress()">
+                    <label class="custom-control-label" for="check6">Tidak ada error di console (F12)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 mb-4">
+            <p class="text-white"><small>Testing Center - Ready to diagnose and fix your issues</small></p>
+        </div>
+    </div>
+
+    <script>
+        // Save progress to localStorage
+        function saveProgress() {
+            const checks = {};
+            for (let i = 1; i <= 6; i++) {
+                checks['check' + i] = document.getElementById('check' + i).checked;
+            }
+            localStorage.setItem('testing-checklist', JSON.stringify(checks));
+        }
+
+        // Load progress from localStorage
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('testing-checklist');
+            if (saved) {
+                const checks = JSON.parse(saved);
+                for (let i = 1; i <= 6; i++) {
+                    if (checks['check' + i]) {
+                        document.getElementById('check' + i).checked = true;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

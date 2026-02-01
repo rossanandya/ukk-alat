@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Debug Login - Sistem Peminjaman Alat</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      body {
+        background-color: #f8f9fa;
+        padding: 20px;
+      }
+      .debug-box {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .status-ok {
+        color: green;
+      }
+      .status-error {
+        color: red;
+      }
+      pre {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 4px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mb-4">🔧 Debug Login - Sistem Peminjaman Alat</h1>
+
+      <!-- Status Check -->
+      <div class="debug-box">
+        <h3>1. Status Koneksi API</h3>
+        <div id="apiStatus">Checking...</div>
+      </div>
+
+      <!-- Test Login -->
+      <div class="debug-box">
+        <h3>2. Test Login API</h3>
+        <form onsubmit="testLogin(event)">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="testEmail" value="admin@smkn8.sch.id" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="testPassword" value="admin123" />
+          </div>
+          <button type="submit" class="btn btn-primary">Test Login</button>
+        </form>
+        <div id="loginResult" class="mt-3"></div>
+      </div>
+
+      <!-- Test API Endpoints -->
+      <div class="debug-box">
+        <h3>3. Test API Endpoints</h3>
+        <div class="btn-group mb-3" role="group">
+          <button type="button" class="btn btn-outline-primary" onclick="testEndpoint('api/auth.php?action=list')">Test Auth</button>
+          <button type="button" class="btn btn-outline-primary" onclick="testEndpoint('api/jurusan.php?action=list')">Test Jurusan</button>
+          <button type="button" class="btn btn-outline-primary" onclick="testEndpoint('api/alat.php?action=list')">Test Alat</button>
+        </div>
+        <div id="endpointResult"></div>
+      </div>
+
+      <!-- Console Logs -->
+      <div class="debug-box">
+        <h3>4. Browser Console</h3>
+        <p>Buka Developer Tools (F12) → Console tab untuk melihat error detail</p>
+        <button class="btn btn-warning" onclick="showConsoleInfo()">Lihat Info Sistem</button>
+        <pre id="consoleInfo"></pre>
+      </div>
+
+      <!-- Database Check -->
+      <div class="debug-box">
+        <h3>5. Database Status</h3>
+        <button class="btn btn-info" onclick="checkDatabase()">Check Database</button>
+        <div id="dbResult" class="mt-3"></div>
+      </div>
+
+      <!-- File Check -->
+      <div class="debug-box">
+        <h3>6. File Paths Check</h3>
+        <button class="btn btn-info" onclick="checkFiles()">Check Files</button>
+        <div id="filesResult" class="mt-3"></div>
+      </div>
+    </div>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api-helper.js"></script>
+
+    <script>
+      // Check API Status
+      async function checkApiStatus() {
+        try {
+          const response = await fetch("api/config.php", { method: "HEAD" });
+          document.getElementById("apiStatus").innerHTML = `
+                    <span class="status-ok">✓ API Server Running</span><br>
+                    Status Code: ${response.status}
+                `;
+        } catch (error) {
+          document.getElementById("apiStatus").innerHTML = `
+                    <span class="status-error">✗ API Server Error</span><br>
+                    Error: ${error.message}<br>
+                    <strong>Pastikan:</strong>
+                    <ul>
+                        <li>PHP Server sudah running (localhost:80)</li>
+                        <li>File-file API sudah ada di folder api/</li>
+                        <li>Database sudah di-import</li>
+                    </ul>
+                `;
+        }
+      }
+
+      // Test Login
+      async function testLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById("testEmail").value;
+        const password = document.getElementById("testPassword").value;
+
+        document.getElementById("loginResult").innerHTML = "Testing...";
+
+        try {
+          const result = await apiLogin(email, password);
+          document.getElementById("loginResult").innerHTML = `
+                    <pre>${JSON.stringify(result, null, 2)}</pre>
+                `;
+        } catch (error) {
+          document.getElementById("loginResult").innerHTML = `
+                    <div class="alert alert-danger">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+        }
+      }
+
+      // Test Endpoint
+      async function testEndpoint(path) {
+        document.getElementById("endpointResult").innerHTML = "Testing...";
+
+        try {
+          const response = await fetch(path, { method: "POST" });
+          const data = await response.json();
+          document.getElementById("endpointResult").innerHTML = `
+                    <strong>${path}</strong><br>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+        } catch (error) {
+          document.getElementById("endpointResult").innerHTML = `
+                    <div class="alert alert-danger">
+                        <strong>Error testing ${path}:</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+        }
+      }
+
+      // Show Console Info
+      function showConsoleInfo() {
+        const info = {
+          "User Agent": navigator.userAgent,
+          "Current URL": window.location.href,
+          "PHP Server": "Check if localhost is running",
+          "API Base": "api/",
+          Database: "peminjaman_alat",
+          "Files Location": "c:/ukk-alat/",
+        };
+
+        document.getElementById("consoleInfo").innerHTML = JSON.stringify(info, null, 2);
+      }
+
+      // Check Database
+      async function checkDatabase() {
+        document.getElementById("dbResult").innerHTML = "Checking...";
+
+        try {
+          const response = await fetch("api/jurusan.php?action=list", { method: "POST" });
+          const data = await response.json();
+
+          if (data.status === "success" && data.data && data.data.length > 0) {
+            document.getElementById("dbResult").innerHTML = `
+                        <div class="alert alert-success">
+                            <strong>✓ Database Connected!</strong><br>
+                            Total Jurusan: ${data.data.length}<br>
+                            <pre>${JSON.stringify(data.data, null, 2)}</pre>
+                        </div>
+                    `;
+          } else {
+            document.getElementById("dbResult").innerHTML = `
+                        <div class="alert alert-warning">
+                            <strong>⚠ Database Connection OK, tapi data kosong</strong><br>
+                            Pastikan sudah run: mysql -u root -p < database/database_peminjaman_alat.sql<br>
+                            Response: <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+          }
+        } catch (error) {
+          document.getElementById("dbResult").innerHTML = `
+                    <div class="alert alert-danger">
+                        <strong>✗ Database Connection Error</strong><br>
+                        ${error.message}<br>
+                        <strong>Kemungkinan masalah:</strong>
+                        <ul>
+                            <li>MySQL Server tidak running</li>
+                            <li>Database belum di-import</li>
+                            <li>Kredensial database salah (cek api/config.php)</li>
+                            <li>PHP tidak bisa koneksi ke MySQL</li>
+                        </ul>
+                    </div>
+                `;
+        }
+      }
+
+      // Check Files
+      function checkFiles() {
+        const files = ["api/config.php", "api/auth.php", "api/jurusan.php", "api/kategori.php", "api/alat.php", "api/peminjaman.php", "js/api-helper.js", "js/app.js", "login.html", "admin-new.html", "user-new.html", "petugas-new.html"];
+
+        let html = '<div class="alert alert-info"><strong>File Status:</strong></div>';
+
+        files.forEach((file) => {
+          // Cek file dengan head request
+          fetch(file, { method: "HEAD" })
+            .then((r) => {
+              html += `<span class="status-ok">✓ ${file}</span><br>`;
+            })
+            .catch((e) => {
+              html += `<span class="status-error">✗ ${file} (NOT FOUND)</span><br>`;
+            });
+        });
+
+        document.getElementById("filesResult").innerHTML = html + '<p class="mt-3 text-muted"><small>Refresh halaman dalam 2 detik untuk melihat hasil lengkap</small></p>';
+      }
+
+      // Run on page load
+      window.addEventListener("load", function () {
+        checkApiStatus();
+      });
+    </script>
+  </body>
+</html>

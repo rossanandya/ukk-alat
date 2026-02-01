@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Akun - Sistem Peminjaman Alat</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin-top: 30px;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        .account-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+            color: white;
+        }
+        .badge-admin { background-color: #e74c3c; }
+        .badge-petugas { background-color: #3498db; }
+        .badge-siswa { background-color: #2ecc71; }
+        .btn-test {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-vial"></i> Test Akun Sistem Peminjaman Alat
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-3">
+                    <strong>ℹ️ Informasi:</strong> Halaman ini membantu Anda menguji semua akun yang tersedia.
+                    Klik tombol "Test Login" untuk mencoba login dengan akun tertentu.
+                </div>
+
+                <!-- Admin Section -->
+                <div class="card">
+                    <div class="card-header bg-danger">
+                        <h5 class="mb-0"><i class="fas fa-crown"></i> ADMIN (2 Akun)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-admin">ADMIN</span>
+                                        <strong>Admin Sistem</strong>
+                                    </p>
+                                    <code>admin@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-danger btn-test" onclick="testLogin('admin@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-admin">ADMIN</span>
+                                        <strong>Administrator 2</strong>
+                                    </p>
+                                    <code>admin2@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-danger btn-test" onclick="testLogin('admin2@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Petugas Section -->
+                <div class="card">
+                    <div class="card-header bg-info">
+                        <h5 class="mb-0"><i class="fas fa-tools"></i> PETUGAS (4 Akun)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-petugas">PETUGAS</span>
+                                        <strong>Petugas Lab</strong>
+                                    </p>
+                                    Jurusan: Semua Jurusan<br>
+                                    <code>petugas@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-info btn-test" onclick="testLogin('petugas@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-petugas">PETUGAS</span>
+                                        <strong>Petugas RPL</strong>
+                                    </p>
+                                    Jurusan: Rekayasa Perangkat Lunak<br>
+                                    <code>petugas_rpl@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-info btn-test" onclick="testLogin('petugas_rpl@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-petugas">PETUGAS</span>
+                                        <strong>Petugas TKR</strong>
+                                    </p>
+                                    Jurusan: Teknik Kendaraan Ringan<br>
+                                    <code>petugas_tkr@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-info btn-test" onclick="testLogin('petugas_tkr@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-petugas">PETUGAS</span>
+                                        <strong>Petugas TSM</strong>
+                                    </p>
+                                    Jurusan: Teknik Sepeda Motor<br>
+                                    <code>petugas_tsm@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-info btn-test" onclick="testLogin('petugas_tsm@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Siswa Section -->
+                <div class="card">
+                    <div class="card-header bg-success">
+                        <h5 class="mb-0"><i class="fas fa-graduation-cap"></i> SISWA (18 Akun)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-light">
+                            <strong>Kelas X (5 siswa):</strong> siswa1-5@alat.com<br>
+                            <strong>Kelas XI (5 siswa):</strong> siswa_xi_1-5@alat.com<br>
+                            <strong>Kelas XII (3 siswa):</strong> siswa_xii_1-3@alat.com<br>
+                            <strong>Password semua:</strong> password
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-siswa">SISWA</span>
+                                        <strong>Adi Pratama</strong>
+                                    </p>
+                                    Kelas: X RPL 1<br>
+                                    <code>siswa1@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-success btn-test" onclick="testLogin('siswa1@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-siswa">SISWA</span>
+                                        <strong>Budi Santoso</strong>
+                                    </p>
+                                    Kelas: X TKR 1<br>
+                                    <code>siswa2@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-success btn-test" onclick="testLogin('siswa2@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-siswa">SISWA</span>
+                                        <strong>Fadil Rahman</strong>
+                                    </p>
+                                    Kelas: XI RPL 1<br>
+                                    <code>siswa_xi_1@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-success btn-test" onclick="testLogin('siswa_xi_1@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <p class="mb-2">
+                                        <span class="account-badge badge-siswa">SISWA</span>
+                                        <strong>Kiki Amelia</strong>
+                                    </p>
+                                    Kelas: XII RPL 1<br>
+                                    <code>siswa_xii_1@alat.com</code> / <code>password</code>
+                                    <br><br>
+                                    <button class="btn btn-sm btn-success btn-test" onclick="testLogin('siswa_xii_1@alat.com', 'password')">
+                                        <i class="fas fa-sign-in-alt"></i> Test Login
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-3 mb-0" style="font-size: 12px;">
+                            <i class="fas fa-info-circle"></i> Tampilan hanya 4 siswa, lihat AKUN_LOGIN.md untuk daftar lengkap 18 siswa
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card mt-4">
+                    <div class="card-header bg-secondary">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Statistik</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <h3 class="text-danger">2</h3>
+                                <p class="text-muted">Admin</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h3 class="text-info">4</h3>
+                                <p class="text-muted">Petugas</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h3 class="text-success">18</h3>
+                                <p class="text-muted">Siswa</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <h4 class="text-primary"><strong>TOTAL: 24 AKUN</strong></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login-helper.js"></script>
+    
+    <script>
+        async function testLogin(email, password) {
+            const result = await apiLogin(email, password);
+            
+            if (result.status === 'success') {
+                alert('✅ Login Berhasil! ' + result.data.name + '\n\nRedirect ke dashboard sesuai role...');
+                
+                // Simulate redirect
+                let redirectUrl = 'user.html';
+                const role = result.data.role;
+                
+                if (role === 'admin') {
+                    redirectUrl = 'admin.html';
+                } else if (role === 'petugas') {
+                    redirectUrl = 'petugas.html';
+                } else if (role === 'siswa') {
+                    redirectUrl = 'user.html';
+                }
+                
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 1500);
+            } else {
+                alert('❌ Login Gagal: ' + result.message);
+            }
+        }
+    </script>
+</body>
+</html>

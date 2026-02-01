@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistem Peminjaman Alat</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .welcome-box {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+      }
+      h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .subtitle {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 30px;
+      }
+      .btn {
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 5px;
+        margin: 10px;
+        transition: all 0.3s;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        color: white;
+        text-decoration: none;
+      }
+      .btn-secondary {
+        background: #e3f2fd;
+        color: #1976d2;
+        border: 2px solid #1976d2;
+      }
+      .btn-secondary:hover {
+        background: #1976d2;
+        color: white;
+        text-decoration: none;
+      }
+      .info-box {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 5px;
+        margin-top: 30px;
+        text-align: left;
+      }
+      .info-box h5 {
+        color: #333;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+      .info-box ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .info-box li {
+        margin-bottom: 8px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="welcome-box">
+      <h1>🎓 Sistem Peminjaman Alat</h1>
+      <p class="subtitle">SMK 8 Jember</p>
+
+      <p style="color: #666; font-size: 15px; margin-bottom: 30px">Sistem manajemen peminjaman alat praktikum terintegrasi</p>
+
+      <a href="SETUP.html" class="btn btn-primary" style="font-size: 18px; padding: 15px 40px"> ▶ START SETUP </a>
+
+      <div style="margin-top: 20px">
+        <a href="LOGIN_FINAL.html" class="btn btn-secondary">Langsung ke Login</a>
+        <a href="TEST_SYSTEM.html" class="btn btn-secondary">Test System</a>
+      </div>
+
+      <div class="info-box">
+        <h5>ℹ️ Langkah-Langkah Pertama:</h5>
+        <ol>
+          <li>Klik <strong>START SETUP</strong> untuk membuat database</li>
+          <li>Tunggu sampai semua langkah selesai (hijau)</li>
+          <li>Gunakan credential yang disediakan untuk login</li>
+          <li>Akses dashboard sesuai role anda</li>
+        </ol>
+      </div>
+
+      <div class="info-box" style="margin-top: 20px">
+        <h5>📝 Test Credentials:</h5>
+        <ul style="list-style: none; padding: 0; margin: 0">
+          <li><strong>Admin:</strong> admin@alat.com / password</li>
+          <li><strong>Petugas:</strong> petugas@alat.com / password</li>
+          <li><strong>Siswa:</strong> siswa1@alat.com / password</li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+      console.log("Sistem Peminjaman Alat - Index Page Loaded");
+      console.log("Open SETUP.html to begin");
+    </script>
+  </body>
+</html>
